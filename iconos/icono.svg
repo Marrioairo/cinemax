@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Tiendita">
+  <rect width="512" height="512" rx="104" fill="#1f6f4a"/>
+  <!-- Cuña de queso -->
+  <g transform="translate(96 150)">
+    <path d="M12 196 L300 60 Q320 52 320 76 L320 196 Z" fill="#ffd23f" stroke="#e5b000" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M12 196 L320 196 L320 232 Q320 240 312 240 L20 240 Q12 240 12 232 Z" fill="#f4bf2e" stroke="#e5b000" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="120" cy="150" r="16" fill="#fff4c2"/>
+    <circle cx="200" cy="120" r="12" fill="#fff4c2"/>
+    <circle cx="250" cy="165" r="14" fill="#fff4c2"/>
+    <circle cx="80" cy="200" r="10" fill="#fff4c2"/>
+  </g>
+</svg>

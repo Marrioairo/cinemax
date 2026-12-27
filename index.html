@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f6f4a" />
+  <meta name="description" content="Punto de venta sencillo para tienda a granel y queso. Funciona sin internet." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./iconos/icono.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./iconos/icono-180.png" />
+  <link rel="stylesheet" href="./src/estilos.css" />
+  <title>Tiendita — Punto de venta</title>
+</head>
+<body>
+  <!-- CANDADO (bloqueo opcional con PIN) -->
+  <div id="candado" class="candado oculto" aria-hidden="true">
+    <div class="candado-caja">
+      <h1 class="marca">🧀 Tiendita</h1>
+      <p>Escribe el PIN para entrar</p>
+      <input id="candado-pin" class="candado-pin" type="password" inputmode="numeric"
+             autocomplete="off" placeholder="••••" aria-label="PIN" />
+      <p id="candado-error" class="candado-error" role="alert"></p>
+      <button id="candado-entrar" class="btn btn-grande btn-principal">Entrar</button>
+      <button id="candado-vendedor" class="btn btn-texto">Entrar solo para vender</button>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="app">
+    <header class="cabecera">
+      <span class="cabecera-titulo">🧀 Tiendita</span>
+      <span id="total-dia" class="total-dia" title="Total vendido hoy">Hoy: $0.00</span>
+    </header>
+
+    <main class="contenido">
+      <!-- VISTA: VENDER -->
+      <section id="vista-vender" class="vista">
+        <div class="barra-buscar">
+          <input id="buscar" class="buscar" type="search" inputmode="search"
+                 placeholder="Buscar por nombre o código…" aria-label="Buscar producto" />
+        </div>
+        <div id="rejilla-productos" class="rejilla" aria-label="Productos"></div>
+
+        <div id="carrito-zona" class="carrito-zona">
+          <h2 class="titulo-seccion">Venta actual</h2>
+          <ul id="carrito" class="carrito" aria-label="Carrito"></ul>
+          <p id="carrito-vacio" class="aviso-vacio">Toca un producto para empezar a vender.</p>
+          <div class="total-fila">
+            <span>Total</span>
+            <span id="total-carrito" class="total-grande">$0.00</span>
+          </div>
+          <button id="btn-cobrar" class="btn btn-grande btn-principal" disabled>Cobrar</button>
+        </div>
+      </section>
+
+      <!-- VISTA: CATÁLOGO -->
+      <section id="vista-catalogo" class="vista oculto">
+        <div class="encabezado-vista">
+          <h2 class="titulo-seccion">Catálogo</h2>
+          <button id="btn-nuevo-producto" class="btn btn-principal">+ Nuevo</button>
+        </div>
+        <input id="buscar-catalogo" class="buscar" type="search"
+               placeholder="Buscar en el catálogo…" aria-label="Buscar en catálogo" />
+        <ul id="lista-catalogo" class="lista-catalogo"></ul>
+        <p id="catalogo-vacio" class="aviso-vacio">
+          Aún no hay productos. Toca <strong>+ Nuevo</strong> para agregar el primero,
+          o carga el catálogo de ejemplo desde Ajustes.
+        </p>
+      </section>
+
+      <!-- VISTA: HISTORIAL -->
+      <section id="vista-historial" class="vista oculto">
+        <h2 class="titulo-seccion">Historial de ventas</h2>
+        <div class="fila-fecha">
+          <label for="fecha-historial">Día:</label>
+          <input id="fecha-historial" type="date" class="input-fecha" />
+        </div>
+        <div class="total-fila">
+          <span>Total del día</span>
+          <span id="total-historial" class="total-grande">$0.00</span>
+        </div>
+        <button id="btn-exportar" class="btn">Exportar CSV (Excel)</button>
+        <ul id="lista-ventas" class="lista-ventas"></ul>
+        <p id="historial-vacio" class="aviso-vacio">No hay ventas en este día.</p>
+      </section>
+
+      <!-- VISTA: AJUSTES -->
+      <section id="vista-ajustes" class="vista oculto">
+        <h2 class="titulo-seccion">Ajustes</h2>
+
+        <div class="tarjeta-ajuste">
+          <h3>Respaldo</h3>
+          <p class="nota">Guarda una copia de tu catálogo y ventas, o pásalos a otro aparato.</p>
+          <button id="btn-respaldo" class="btn">Descargar respaldo</button>
+          <button id="btn-importar" class="btn">Restaurar respaldo</button>
+          <input id="archivo-importar" type="file" accept="application/json,.json" hidden />
+        </div>
+
+        <div class="tarjeta-ajuste">
+          <h3>Catálogo de ejemplo</h3>
+          <p class="nota">Carga productos de muestra para probar. No son precios reales.</p>
+          <button id="btn-ejemplo" class="btn">Cargar ejemplo</button>
+        </div>
+
+        <div class="tarjeta-ajuste">
+          <h3>PIN (bloqueo al abrir)</h3>
+          <p class="nota">Opcional. Un PIN sencillo para que no cualquiera entre.
+             Protege editar precios. No es una contraseña de internet.</p>
+          <input id="nuevo-pin" class="buscar" type="password" inputmode="numeric"
+                 placeholder="PIN nuevo (vacío = sin PIN)" autocomplete="off" />
+          <button id="btn-guardar-pin" class="btn">Guardar PIN</button>
+        </div>
+
+        <div class="tarjeta-ajuste tarjeta-peligro">
+          <h3>Borrar todo</h3>
+          <p class="nota">Borra catálogo e historial de ESTE aparato. No se puede deshacer.</p>
+          <button id="btn-borrar-todo" class="btn btn-peligro">Borrar todo</button>
+        </div>
+
+        <p class="pie-version">Tiendita · versión <span id="version-app">—</span><br>
+           <span id="estado-conexion"></span></p>
+      </section>
+    </main>
+
+    <!-- NAVEGACIÓN INFERIOR -->
+    <nav class="nav">
+      <button class="nav-btn activo" data-vista="vender"><span>🛒</span>Vender</button>
+      <button class="nav-btn" data-vista="catalogo" data-admin="1"><span>📦</span>Catálogo</button>
+      <button class="nav-btn" data-vista="historial"><span>📋</span>Historial</button>
+      <button class="nav-btn" data-vista="ajustes" data-admin="1"><span>⚙️</span>Ajustes</button>
+    </nav>
+  </div>
+
+  <!-- VENTANA MODAL (cantidad / cobro / producto) -->
+  <div id="modal" class="modal oculto" role="dialog" aria-modal="true">
+    <div class="modal-caja">
+      <button id="modal-cerrar" class="modal-cerrar" aria-label="Cerrar">✕</button>
+      <div id="modal-contenido"></div>
+    </div>
+  </div>
+
+  <div id="aviso" class="aviso-flotante oculto" role="status"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+[
+  { "codigo": "QUE-OAX", "nombre": "Queso Oaxaca", "precio": 120, "unidad": "kilo" },
+  { "codigo": "QUE-PAN", "nombre": "Queso panela", "precio": 110, "unidad": "kilo" },
+  { "codigo": "QUE-FRE", "nombre": "Queso fresco", "precio": 95, "unidad": "kilo" },
+  { "codigo": "CRE", "nombre": "Crema", "precio": 60, "unidad": "kilo" },
+  { "codigo": "FRI-NEG", "nombre": "Frijol negro", "precio": 38, "unidad": "kilo" },
+  { "codigo": "FRI-PIN", "nombre": "Frijol pinto", "precio": 42, "unidad": "kilo" },
+  { "codigo": "ARR", "nombre": "Arroz", "precio": 28, "unidad": "kilo" },
+  { "codigo": "AZU", "nombre": "Azúcar", "precio": 32, "unidad": "kilo" },
+  { "codigo": "LEN", "nombre": "Lenteja", "precio": 45, "unidad": "kilo" },
+  { "codigo": "AVE", "nombre": "Avena", "precio": 30, "unidad": "kilo" },
+  { "codigo": "HAR", "nombre": "Harina", "precio": 24, "unidad": "kilo" },
+  { "codigo": "CAF", "nombre": "Café de grano", "precio": 210, "unidad": "kilo" },
+  { "codigo": "CHI-ARB", "nombre": "Chile de árbol", "precio": 180, "unidad": "kilo" },
+  { "codigo": "HUE", "nombre": "Huevo", "precio": 3, "unidad": "pieza" },
+  { "codigo": "JAB", "nombre": "Jabón de pasta", "precio": 15, "unidad": "pieza" },
+  { "codigo": "BOL", "nombre": "Bolsa", "precio": 2, "unidad": "pieza" }
+]
