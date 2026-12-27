@@ -1,0 +1,12 @@
+{
+  "name": "tiendita-granel-queso",
+  "version": "0.1.0",
+  "description": "Punto de venta offline-first (PWA) para tienda de productos a granel y queso. Funciona sin internet y en cualquier dispositivo.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "serve": "node servidor-local.js"
+  },
+  "license": "MIT"
+}

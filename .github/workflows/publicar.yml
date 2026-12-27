@@ -1,0 +1,39 @@
+# Publica la app GRATIS en GitHub Pages.
+# El enlace quedará en: https://marrioairo.github.io/cinemax/
+#
+# Una sola vez, en GitHub: Settings -> Pages -> "Build and deployment" ->
+# Source: "GitHub Actions". Después, cada vez que se actualice la rama principal,
+# se publica solo.
+
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: ["master", "main"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Subir los archivos del sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
